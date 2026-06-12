@@ -2,7 +2,6 @@
 
 An AI-powered **Application Portfolio Management (APM)** assistant built on the **Azure OpenAI Responses API** with Pydantic structured output. Accepts natural-language queries and returns structured CSV artefacts: capability maps, APM mappings, and portfolio assessments.
 
-Companion implementation for the ICSE paper: *"Architecture Copilot: Agentic AI for Enterprise Application Portfolio Modelling"*
 
 ---
 
@@ -18,7 +17,7 @@ Orchestration Agent  ← entry point for every query
 Entity Agent         ← extracts: industry, region, artefact, activity, levels
     │
     ▼
-Orchestration Agent  ← routes to specialist
+Orchestration Agent  ← routes to a specialist
     │
     ├──► Capability Agent    CAPABILITY_ONLY
     ├──► APM Agent           APM_ACTIVITY
