@@ -1,0 +1,63 @@
+Assess the provided application portfolio for the insurance industry in Australia. Flag redundancies and capability gaps, and recommend rationalisation actions using the TIME framework (Tolerate / Invest / Migrate / Eliminate).
+
+Applications:
+app_id,Application Label,description,domain,lifecycle,owner,Business criticality,Functional fit,Technical fit,cost,Application Type
+APP-001,Claims Intake Management,Registers and captures insurance claims across digital and assisted channels,Claims Operations,Retired,Head of Claims,Mission Critical,Perfect,Fully Appropriate,500000,Core
+APP-002,Omni-Channel Claims Intake,Provides unified claims intake across phone web mobile and broker channels,Claims Operations,Active,Head of Claims,Mission Critical,Appropriate,Adequate,250000,Core
+APP-003,Claims Assessment & Decision Support,Evaluates coverage liability and claim quantum using rules and analytics,Claims Operations,Active,Head of Claims,Mission Critical,Appropriate,Adequate,250000,Core
+APP-004,Coverage Validation Engine,Validates claim coverage against policy terms and conditions,Claims Operations,Active,Head of Claims,Business Critical,Appropriate,Adequate,250000,Core
+APP-005,Claims Work Allocation Engine,Distributes claims tasks dynamically based on workload and skill profiles,Claims Operations,Active,Head of Claims,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-006,Claims Settlement Management,Manages approval and payment of claims in line with policy terms,Claims Operations,Active,Head of Claims,Mission Critical,Perfect,Fully Appropriate,250000,Core
+APP-007,Claims Payment Processing,Executes payments to customers suppliers and third parties,Finance Operations,Active,Chief Financial Officer,Mission Critical,Perfect,Fully Appropriate,250000,Core
+APP-008,Claims Recovery & Subrogation,Pursues recoveries from liable third parties,Claims Operations,Active,Head of Claims,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-009,Claims Fraud Detection,Identifies and flags potentially fraudulent claims,Claims Integrity,Active,Head of Risk,Business Critical,Appropriate,Adequate,100000,Supporting
+APP-010,Claims Investigation Management,Supports investigation workflows for suspicious claims,Claims Integrity,Active,Head of Risk,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-011,Claims Performance Analytics,Monitors claim cycle time leakage and bottlenecks,Analytics,Planned,Head of Claims,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-012,Claims Quality Review Tool,Performs post settlement reviews for quality and compliance,Claims Integrity,Active,Head of Risk,Administrative Service,Insufficient,Unreasonable,250000,Supporting
+APP-013,Product Configuration Management,Configures insurance products coverages and business rules,Product Management,Active,Chief Product Officer,Mission Critical,Perfect,Fully Appropriate,100000,Core
+APP-014,Product Portfolio Analytics,Analyses product performance and rationalisation opportunities,Product Management,Planned,Chief Product Officer,Business Critical,Appropriate,Adequate,500000,Enabling
+APP-015,Underwriting Rules Management,Applies underwriting rules and eligibility criteria during policy issuance,Underwriting & Pricing,Active,Head of Underwriting,Mission Critical,Perfect,Fully Appropriate,250000,Core
+APP-016,Eligibility Validation Service,Validates customer and asset eligibility prior to binding,Underwriting & Pricing,Active,Head of Underwriting,Business Critical,Appropriate,Adequate,250000,Core
+APP-017,Pricing & Rating Engine,Calculates premiums based on actuarial and risk models,Underwriting & Pricing,Active,Chief Actuary,Mission Critical,Perfect,Fully Appropriate,500000,Core
+APP-018,Quote Management,Generates and manages insurance quotes prior to policy binding,Sales & Distribution,Active,Head of Distribution,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-019,Policy Binding Management,Manages policy binding and acceptance processes,Policy Administration,Active,Head of Underwriting,Business Critical,Appropriate,Adequate,500000,Core
+APP-020,Disclosure Document Generator,Generates regulatory disclosures and PDS documents,Policy Administration,Active,Head of Compliance,Business Critical,Appropriate,Adequate,250000,Supporting
+APP-021,Policy Administration,Manages the full lifecycle of insurance policies including endorsements and renewals,Policy Administration,Active,Head of Underwriting,Mission Critical,Perfect,Fully Appropriate,100000,Core
+APP-022,Endorsements Management,Manages mid term policy changes and adjustments,Policy Administration,Active,Head of Underwriting,Business Critical,Appropriate,Adequate,500000,Core
+APP-023,Renewals Management,Manages policy renewals in line with Australian disclosure and pricing regulations,Policy Administration,Active,Head of Underwriting,Business Critical,Appropriate,Adequate,250000,Core
+APP-024,Policy Cancellation Management,Handles policy cancellations and reinstatements,Policy Administration,Active,Head of Underwriting,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-025,Reinsurance Administration,Manages reinsurance treaties cessions and recoveries,Reinsurance,Active,Chief Actuary,Business Critical,Appropriate,Adequate,250000,Supporting
+APP-026,Customer Self Service Portal,Enables customers to view policies lodge claims and make payments,Customer Engagement,Active,Chief Customer Officer,Business Critical,Perfect,Fully Appropriate,500000,Core
+APP-027,Insurance Mobile App,Provides mobile access to insurance services and notifications,Customer Engagement,Planned,Chief Customer Officer,Business Critical,Appropriate,Adequate,250000,Supporting
+APP-028,Customer Relationship Management,Manages customer profiles and interactions across channels,Customer Engagement,Active,Chief Customer Officer,Business Critical,Perfect,Fully Appropriate,250000,Supporting
+APP-029,Customer Data Management,Maintains master customer data and privacy controls,Customer Data & Privacy,Active,Chief Data Officer,Business Critical,Appropriate,Adequate,100000,Enabling
+APP-030,Customer Behaviour Analytics,Analyses engagement and churn signals across customer journeys,Analytics,Planned,Chief Customer Officer,Business Operational,Appropriate,Adequate,250000,Enabling
+APP-031,Lead & Opportunity Management,Manages sales leads and conversion pipelines,Sales & Distribution,Active,Head of Distribution,Business Operational,Appropriate,Adequate,500000,Supporting
+APP-032,Quote Comparison Engine,Compares coverage and pricing options for customers and brokers,Sales & Distribution,Active,Head of Distribution,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-033,Broker Self Service Portal,Provides brokers access to quotes policies and commissions,Sales & Distribution,Active,Head of Distribution,Business Critical,Appropriate,Adequate,250000,Supporting
+APP-034,Customer Case Routing,Routes customer service cases to appropriate teams,Customer Operations,Active,Head of Customer Operations,Business Operational,Perfect,Fully Appropriate,100000,Supporting
+APP-035,Customer Journey Design Tool,Designs and governs end to end customer journeys,Customer Engagement,Planned,Chief Customer Officer,Business Operational,Appropriate,Adequate,250000,Enabling
+APP-036,Regulatory Compliance Management,Monitors compliance with APRA ASIC and other regulatory obligations,Risk & Compliance,Active,Chief Risk Officer,Business Critical,Appropriate,Adequate,500000,Enabling
+APP-037,Regulatory Reporting,Produces statutory and prudential regulatory reports,Risk & Compliance,Active,Chief Risk Officer,Business Critical,Appropriate,Adequate,500000,Enabling
+APP-038,Operational Risk Management,Identifies and monitors operational risks,Risk Management,Active,Chief Risk Officer,Business Critical,Appropriate,Adequate,500000,Enabling
+APP-039,Risk Incident Management,Manages risk incidents and remediation actions,Risk Management,Active,Chief Risk Officer,Business Operational,Appropriate,Adequate,500000,Enabling
+APP-040,Emerging Risk Intelligence,Identifies and tracks emerging regulatory and market risks,Risk Management,Planned,Chief Risk Officer,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-041,Regulatory Obligations Management,Tracks regulatory obligations and controls,Compliance,Active,Chief Risk Officer,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-042,Compliance Breach Management,Manages compliance breaches and regulatory notifications,Compliance,Active,Chief Risk Officer,Business Critical,Appropriate,Adequate,500000,Enabling
+APP-043,Audit Management,Supports internal and external audits and assurance activities,Risk & Compliance,Active,Head of Internal Audit,Business Operational,Insufficient,Unreasonable,250000,Enabling
+APP-044,Regulatory Interaction Tracker,Tracks communications and commitments with regulators,Compliance,Active,Chief Risk Officer,Administrative Service,Appropriate,Adequate,500000,Enabling
+APP-045,Premium Billing Management,Manages invoicing and billing of insurance premiums,Finance Operations,Active,Chief Financial Officer,Mission Critical,Perfect,Fully Appropriate,250000,Core
+APP-046,Collections Management,Manages overdue premiums and debt recovery,Finance Operations,Active,Chief Financial Officer,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-047,Expense Allocation Engine,Allocates operational costs to products and lines of business,Finance Operations,Active,Chief Financial Officer,Business Operational,Appropriate,Adequate,250000,Supporting
+APP-048,Capital Adequacy Monitoring,Monitors solvency and capital buffers,Finance Operations,Active,Chief Financial Officer,Business Critical,Appropriate,Adequate,250000,Core
+APP-049,Management Reporting & BI,Provides operational and executive dashboards,Analytics,Active,Chief Financial Officer,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-050,Financial Forecasting Platform,Produces forward looking financial projections,Finance Operations,Planned,Chief Financial Officer,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-051,Master Data Management,Ensures consistency of core business data across systems,Data Management,Active,Chief Data Officer,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-052,API Management Platform,Provides secure and scalable system integrations,Integration,Active,Chief Technology Officer,Business Critical,Perfect,Fully Appropriate,100000,Enabling
+APP-053,Event & Message Processing,Supports real time event driven processing,Integration,Active,Chief Technology Officer,Business Operational,Appropriate,Adequate,250000,Enabling
+APP-054,Business Process Management,Orchestrates end to end insurance workflows,Automation,Active,Chief Operations Officer,Business Critical,Appropriate,Adequate,100000,Enabling
+APP-055,Robotic Process Automation,Automates repetitive operational tasks,Automation,Active,Chief Operations Officer,Business Operational,Appropriate,Adequate,250000,Enabling
+APP-056,Enterprise Knowledge Repository,Stores and manages operational and policy knowledge,Knowledge Management,Active,Chief Operations Officer,Business Operational,Appropriate,Adequate,250000,Enabling
+APP-057,Application Portfolio Management,Maintains application inventory and lifecycle visibility,Architecture,Active,Chief Architect,Business Critical,Appropriate,Adequate,250000,Enabling
+APP-058,Business Capability Modelling,Supports modelling and analysis of business capabilities,Architecture,Planned,Chief Architect,Business Operational,Appropriate,Adequate,250000,Enabling
+APP-059,Environment Management Platform,Manages non production and test environments,IT Operations,Active,Chief Technology Officer,Business Operational,Appropriate,Adequate,250000,Enabling

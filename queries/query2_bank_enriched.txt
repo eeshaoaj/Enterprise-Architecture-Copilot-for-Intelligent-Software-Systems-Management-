@@ -1,0 +1,138 @@
+Assess the provided application portfolio for Banking in Australia and flag the redundancies and capability gaps, also recommend the action.
+
+Applications:
+Capability Name,Application Name,domain,owner,Functional fit,Business criticality,Technical fit,lifecycle
+Account Operations,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Account Maintenance,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Interest and Fee Processing,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Statement Generation,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Deposit Product Management,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Product Design,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Product Pricing,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Payments and Transfers,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Account Transfer Initiation,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Payment Validation,Retail Core Banking System,Retail Banking,Head of Retail Banking,Perfect,Mission Critical,Fully Appropriate,Active
+Deposit Product Management,Term Deposit Platform,Retail Banking,Head of Retail Banking,Appropriate,Business Critical,Adequate,Active
+Product Design,Term Deposit Platform,Retail Banking,Head of Retail Banking,Appropriate,Business Critical,Adequate,Active
+Product Pricing,Term Deposit Platform,Retail Banking,Head of Retail Banking,Appropriate,Business Critical,Adequate,Active
+Account Operations,Term Deposit Platform,Retail Banking,Head of Retail Banking,Appropriate,Business Critical,Adequate,Active
+Interest and Fee Processing,Term Deposit Platform,Retail Banking,Head of Retail Banking,Appropriate,Business Critical,Adequate,Active
+Statement Generation,Term Deposit Platform,Retail Banking,Head of Retail Banking,Appropriate,Business Critical,Adequate,Active
+Customer Onboarding,Digital Account Opening,Retail Banking,Head of Retail Banking,Appropriate,Mission Critical,Adequate,Planned
+Identity Verification,Digital Account Opening,Retail Banking,Head of Retail Banking,Appropriate,Mission Critical,Adequate,Planned
+KYC Assessment,Digital Account Opening,Retail Banking,Head of Retail Banking,Appropriate,Mission Critical,Adequate,Planned
+Account Opening Fulfilment,Digital Account Opening,Retail Banking,Head of Retail Banking,Appropriate,Mission Critical,Adequate,Planned
+Loan Origination,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Application Capture,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Document Collection,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Application Workflow Management,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Credit Assessment and Approval,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Serviceability Assessment,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Credit Decisioning,Mortgage Origination System,Retail Lending,Head of Retail Lending,Perfect,Mission Critical,Fully Appropriate,Active
+Loan Product Management,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Credit Product Design,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Lending Pricing Management,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Loan Origination,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Application Capture,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Credit Assessment and Approval,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Credit Decisioning,Consumer Loan Platform,Retail Lending,Head of Retail Lending,Appropriate,Business Critical,Adequate,Active
+Loan Servicing and Collections,Loan Servicing Engine,Retail Lending,Head of Retail Lending,Appropriate,Mission Critical,Adequate,Active
+Repayment Processing,Loan Servicing Engine,Retail Lending,Head of Retail Lending,Appropriate,Mission Critical,Adequate,Active
+Collections and Recovery,Loan Servicing Engine,Retail Lending,Head of Retail Lending,Appropriate,Mission Critical,Adequate,Active
+Hardship Management,Loan Servicing Engine,Retail Lending,Head of Retail Lending,Appropriate,Mission Critical,Adequate,Active
+Card Payment Initiation,Credit Card Platform,Cards,Head of Cards,Perfect,Mission Critical,Fully Appropriate,Active
+Card Scheme Management,Credit Card Platform,Cards,Head of Cards,Perfect,Mission Critical,Fully Appropriate,Active
+Loyalty Management,Credit Card Platform,Cards,Head of Cards,Perfect,Mission Critical,Fully Appropriate,Active
+Payment Processing,Credit Card Platform,Cards,Head of Cards,Perfect,Mission Critical,Fully Appropriate,Active
+Transaction Dispute Management,Credit Card Platform,Cards,Head of Cards,Perfect,Mission Critical,Fully Appropriate,Active
+Card Payment Initiation,Debit Card Management System,Cards,Head of Cards,Appropriate,Business Critical,Adequate,Active
+Card Scheme Management,Debit Card Management System,Cards,Head of Cards,Appropriate,Business Critical,Adequate,Active
+Real Time Fraud Detection,Card Fraud Detection Engine,Cards,Head of Risk,Appropriate,Business Critical,Adequate,Active
+Scam Response Management,Card Fraud Detection Engine,Cards,Head of Risk,Appropriate,Business Critical,Adequate,Active
+Deposit and Transaction Account Management,SME Banking Platform,Commercial Banking,Head of Business Banking,Appropriate,Mission Critical,Adequate,Active
+Account Operations,SME Banking Platform,Commercial Banking,Head of Business Banking,Appropriate,Mission Critical,Adequate,Active
+Payments and Transfers,SME Banking Platform,Commercial Banking,Head of Business Banking,Appropriate,Mission Critical,Adequate,Active
+Account Transfer Initiation,SME Banking Platform,Commercial Banking,Head of Business Banking,Appropriate,Mission Critical,Adequate,Active
+Direct Entry Processing,SME Banking Platform,Commercial Banking,Head of Business Banking,Appropriate,Mission Critical,Adequate,Active
+Customer Onboarding,Business Customer Onboarding,Commercial Banking,Head of Business Banking,Insufficient,Business Critical,Unreasonable,Active
+KYC Assessment,Business Customer Onboarding,Commercial Banking,Head of Business Banking,Insufficient,Business Critical,Unreasonable,Active
+Account Opening Fulfilment,Business Customer Onboarding,Commercial Banking,Head of Business Banking,Insufficient,Business Critical,Unreasonable,Active
+Customer Due Diligence,Business Customer Onboarding,Commercial Banking,Head of Business Banking,Insufficient,Business Critical,Unreasonable,Active
+International Payment Initiation,Trade Finance Platform,Commercial Lending,Head of Commercial Lending,Appropriate,Business Critical,Adequate,Active
+Sanctions Compliance,Trade Finance Platform,Commercial Lending,Head of Commercial Lending,Appropriate,Business Critical,Adequate,Active
+Loan Product Management,Working Capital Management,Commercial Lending,Head of Commercial Lending,Appropriate,Business Critical,Adequate,Active
+Credit Product Design,Working Capital Management,Commercial Lending,Head of Commercial Lending,Appropriate,Business Critical,Adequate,Active
+Lending Pricing Management,Working Capital Management,Commercial Lending,Head of Commercial Lending,Appropriate,Business Critical,Adequate,Active
+Loan Servicing and Collections,Working Capital Management,Commercial Lending,Head of Commercial Lending,Appropriate,Business Critical,Adequate,Active
+Credit Assessment and Approval,Commercial Credit Engine,Commercial Lending,Head of Credit Risk,Perfect,Mission Critical,Fully Appropriate,Active
+Credit Decisioning,Commercial Credit Engine,Commercial Lending,Head of Credit Risk,Perfect,Mission Critical,Fully Appropriate,Active
+Serviceability Assessment,Commercial Credit Engine,Commercial Lending,Head of Credit Risk,Perfect,Mission Critical,Fully Appropriate,Active
+Credit Policy Management,Commercial Credit Engine,Commercial Lending,Head of Credit Risk,Perfect,Mission Critical,Fully Appropriate,Active
+NPP and Osko Processing,NPP / PayID Platform,Payments,Head of Payments,Perfect,Mission Critical,Fully Appropriate,Active
+NPP Participation Management,NPP / PayID Platform,Payments,Head of Payments,Perfect,Mission Critical,Fully Appropriate,Active
+Payment Processing,NPP / PayID Platform,Payments,Head of Payments,Perfect,Mission Critical,Fully Appropriate,Active
+Clearing and Settlement,NPP / PayID Platform,Payments,Head of Payments,Perfect,Mission Critical,Fully Appropriate,Active
+Direct Entry Processing,Bulk Payment Processing Engine,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+Payment Processing,Bulk Payment Processing Engine,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+Clearing and Settlement,Bulk Payment Processing Engine,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+Payment Reconciliation,Bulk Payment Processing Engine,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+SWIFT Connectivity Management,SWIFT Messaging Gateway,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+International Payment Initiation,SWIFT Messaging Gateway,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+Payment Processing,SWIFT Messaging Gateway,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+Clearing and Settlement,SWIFT Messaging Gateway,Payments,Head of Payments,Appropriate,Mission Critical,Adequate,Active
+International Payment Initiation,FX Settlement Platform,Treasury,Head of Treasury,Appropriate,Business Critical,Adequate,Active
+Clearing and Settlement,FX Settlement Platform,Treasury,Head of Treasury,Appropriate,Business Critical,Adequate,Active
+Sanctions Screening,Sanctions & AML Screening Engine,Compliance,Chief Compliance Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Sanctions Compliance,Sanctions & AML Screening Engine,Compliance,Chief Compliance Officer,Perfect,Mission Critical,Fully Appropriate,Active
+AML Transaction Monitoring,AML Transaction Monitoring Platform,Compliance,Chief Compliance Officer,Appropriate,Mission Critical,Adequate,Active
+Suspicious Matter Reporting,AML Transaction Monitoring Platform,Compliance,Chief Compliance Officer,Appropriate,Mission Critical,Adequate,Active
+Investment Portfolio Platform,Investment Portfolio Platform,Wealth Management,Head of Wealth,Appropriate,Business Critical,Adequate,Active
+Financial Planning Tool,Financial Planning Tool,Wealth Management,Head of Wealth,Insufficient,Business Critical,Unreasonable,Active
+Customer Management,Superannuation Administration Platform,Superannuation,Head of Superannuation,Perfect,Mission Critical,Fully Appropriate,Active
+Customer Servicing,Superannuation Administration Platform,Superannuation,Head of Superannuation,Perfect,Mission Critical,Fully Appropriate,Active
+Account Operations,Superannuation Administration Platform,Superannuation,Head of Superannuation,Perfect,Mission Critical,Fully Appropriate,Active
+Customer Servicing,Member Online Portal,Superannuation,Head of Superannuation,Appropriate,Business Critical,Adequate,Planned
+Service Request Processing,Member Online Portal,Superannuation,Head of Superannuation,Appropriate,Business Critical,Adequate,Planned
+Internet Banking Management,Member Online Portal,Superannuation,Head of Superannuation,Appropriate,Business Critical,Adequate,Planned
+Capital Adequacy Assessment,Enterprise Credit Risk Platform,Risk Management,Chief Risk Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Capital Allocation,Enterprise Credit Risk Platform,Risk Management,Chief Risk Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Risk Assessment Management,Enterprise Credit Risk Platform,Risk Management,Chief Risk Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Collateral Valuation,Collateral Management System,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Risk Assessment Management,Collateral Management System,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Interest Rate Risk Management,Market Risk System,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Risk Assessment Management,Market Risk System,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Enterprise Risk Management,Operational Risk Management Platform,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Risk Assessment Management,Operational Risk Management Platform,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Control Testing,Operational Risk Management Platform,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Active
+Liquidity Risk Monitoring,Liquidity Risk Platform,Treasury,Head of Treasury,Appropriate,Mission Critical,Adequate,Active
+Contingency Funding Planning,Liquidity Risk Platform,Treasury,Head of Treasury,Appropriate,Mission Critical,Adequate,Active
+Capital Reporting,Prudential Reporting System,Compliance,Chief Compliance Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Regulatory Reporting for Deposits,Prudential Reporting System,Compliance,Chief Compliance Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Compliance Monitoring,Prudential Reporting System,Compliance,Chief Compliance Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Capital Adequacy Assessment,Stress Testing & Scenario Analysis,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Planned
+Liquidity Risk Monitoring,Stress Testing & Scenario Analysis,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Planned
+Risk Appetite Management,Stress Testing & Scenario Analysis,Risk Management,Chief Risk Officer,Appropriate,Business Critical,Adequate,Planned
+Customer Due Diligence,KYC & Customer Due Diligence,Compliance,Chief Compliance Officer,Appropriate,Business Critical,Adequate,Active
+Identity Verification,KYC & Customer Due Diligence,Compliance,Chief Compliance Officer,Appropriate,Business Critical,Adequate,Active
+KYC Assessment,KYC & Customer Due Diligence,Compliance,Chief Compliance Officer,Appropriate,Business Critical,Adequate,Active
+Complaint Management,Complaints Management System,Customer Operations,Chief Customer Officer,Appropriate,Business Critical,Adequate,Active
+Contact Centre Management,Complaints Management System,Customer Operations,Chief Customer Officer,Appropriate,Business Critical,Adequate,Active
+Internet Banking Management,Internet Banking Platform,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Account Transfer Initiation,Internet Banking Platform,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Payment Initiation,Internet Banking Platform,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Service Request Processing,Internet Banking Platform,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Mobile Banking Management,Mobile Banking Application,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Account Transfer Initiation,Mobile Banking Application,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Payment Initiation,Mobile Banking Application,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Service Request Processing,Mobile Banking Application,Digital,Chief Digital Officer,Perfect,Mission Critical,Fully Appropriate,Active
+Data Management and Governance,Enterprise Data Lake,Data Management,Chief Data Officer,Appropriate,Mission Critical,Adequate,Planned
+Data Quality Management,Enterprise Data Lake,Data Management,Chief Data Officer,Appropriate,Mission Critical,Adequate,Planned
+Master Data Management,Enterprise Data Lake,Data Management,Chief Data Officer,Appropriate,Mission Critical,Adequate,Planned
+Management Reporting,Enterprise Data Lake,Data Management,Chief Data Officer,Appropriate,Mission Critical,Adequate,Planned
+Market Segmentation,Customer Insights Platform,Analytics,Chief Data Officer,Appropriate,Business Critical,Adequate,Planned
+Churn Analysis,Customer Insights Platform,Analytics,Chief Data Officer,Appropriate,Business Critical,Adequate,Planned
+Retention Offer Management,Customer Insights Platform,Analytics,Chief Data Officer,Appropriate,Business Critical,Adequate,Planned
+Identity and Access Management,IAM Platform,IT Security,Chief Information Security Officer,Appropriate,Mission Critical,Adequate,Active
+Threat Detection and Response,Security Operations Centre Platform,IT Security,Chief Information Security Officer,Appropriate,Mission Critical,Adequate,Active
+Technology Incident Management,ITSM Platform,IT Operations,Chief Technology Officer,Appropriate,Business Critical,Adequate,Active
+Production Support,ITSM Platform,IT Operations,Chief Technology Officer,Appropriate,Business Critical,Adequate,Active

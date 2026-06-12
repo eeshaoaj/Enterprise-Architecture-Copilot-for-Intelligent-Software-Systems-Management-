@@ -1,0 +1,613 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>APM Copilot</title>
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet" />
+  <link href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.css" rel="stylesheet" />
+  <style>
+    :root {
+      --brand:    #1e3a5f;
+      --brand-lt: #2d5282;
+      --accent:   #3b82f6;
+      --kg:       #7c3aed;
+      --kg-lt:    #ede9fe;
+      --bg:       #f0f4f8;
+      --card-bg:  #ffffff;
+    }
+
+    body { background: var(--bg); font-family: 'Segoe UI', system-ui, sans-serif; }
+
+    .navbar { background: var(--brand) !important; }
+    .navbar-brand { font-weight: 700; font-size: 1.2rem; letter-spacing: .5px; }
+    .navbar-sub    { font-size: .78rem; opacity: .65; }
+
+    .card { border: none; border-radius: 12px; box-shadow: 0 1px 6px rgba(0,0,0,.08); }
+    .card-header {
+      background: var(--brand); color: #fff;
+      border-radius: 12px 12px 0 0 !important;
+      font-weight: 600; font-size: .85rem; letter-spacing: .4px;
+      padding: .6rem 1rem;
+    }
+
+    #queryInput {
+      font-size: .88rem; resize: vertical; min-height: 180px;
+      border-radius: 8px;
+    }
+    #queryInput:focus { border-color: var(--accent); box-shadow: 0 0 0 3px rgba(59,130,246,.15); }
+
+    .btn-analyse {
+      background: var(--accent); border-color: var(--accent);
+      font-weight: 600; letter-spacing: .3px;
+    }
+    .btn-analyse:hover { background: #2563eb; border-color: #2563eb; }
+
+    /* ── KG panel ── */
+    .kg-panel {
+      background: var(--kg-lt); border: 1px solid #c4b5fd;
+      border-radius: 10px; padding: 12px 14px; margin-top: 12px;
+    }
+    .kg-panel label { font-size: .78rem; font-weight: 600; color: var(--kg); }
+    .btn-kg {
+      background: var(--kg); border-color: var(--kg); color: #fff;
+      font-size: .78rem; font-weight: 600;
+    }
+    .btn-kg:hover { background: #6d28d9; border-color: #6d28d9; color: #fff; }
+    .btn-kg-outline {
+      border: 1px solid var(--kg); color: var(--kg);
+      font-size: .78rem; font-weight: 600; background: #fff;
+    }
+    .btn-kg-outline:hover { background: var(--kg-lt); color: var(--kg); }
+    .kg-badge {
+      display: inline-flex; align-items: center; gap: 4px;
+      background: var(--kg-lt); border: 1px solid #c4b5fd;
+      color: var(--kg); border-radius: 20px;
+      font-size: .72rem; font-weight: 700; padding: 2px 10px;
+    }
+
+    .step-flow { display: flex; gap: 6px; flex-wrap: wrap; }
+    .step-pill {
+      display: inline-flex; align-items: center; gap: 4px;
+      padding: 3px 10px; border-radius: 20px; font-size: .78rem; font-weight: 600;
+    }
+    .step-done   { background: #d1fae5; color: #065f46; }
+    .step-active { background: #dbeafe; color: #1e40af; }
+
+    .entity-grid { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 8px; }
+    .entity-badge {
+      background: #f1f5f9; border-radius: 8px;
+      padding: 4px 12px; font-size: .8rem;
+    }
+    .entity-badge strong { color: var(--brand); }
+
+    .route-badge {
+      display: inline-block; padding: 4px 14px;
+      border-radius: 20px; font-weight: 700; font-size: .8rem;
+      letter-spacing: .5px;
+    }
+    .route-CAP  { background: #e0f2fe; color: #075985; }
+    .route-APM  { background: #fef3c7; color: #92400e; }
+    .route-ASMT { background: #ede9fe; color: #4c1d95; }
+
+    .result-section { margin-top: 16px; }
+    .result-section h6 {
+      font-weight: 700; font-size: .82rem; text-transform: uppercase;
+      letter-spacing: .6px; color: var(--brand); margin-bottom: 8px;
+    }
+    .table-wrap { overflow-x: auto; border-radius: 8px; border: 1px solid #e2e8f0; }
+    .table-wrap table {
+      margin: 0; font-size: .8rem; width: 100%;
+      border-collapse: collapse;
+    }
+    .table-wrap thead th {
+      background: var(--brand); color: #fff;
+      padding: 7px 12px; white-space: nowrap;
+    }
+    .table-wrap tbody tr:nth-child(even) { background: #f8fafc; }
+    .table-wrap tbody td { padding: 6px 12px; border-top: 1px solid #e2e8f0; }
+
+    .copy-btn { font-size: .75rem; padding: 2px 10px; border-radius: 6px; }
+
+    .step2-banner {
+      background: #fefce8; border: 1px solid #fde047;
+      border-radius: 10px; padding: 14px 18px;
+    }
+
+    .spinner-overlay {
+      display: flex; align-items: center; gap: 12px;
+      background: #fff; border-radius: 12px;
+      padding: 24px; border: 1px solid #e2e8f0;
+      color: var(--brand); font-weight: 600;
+    }
+
+    .error-box {
+      background: #fff1f2; border: 1px solid #fecdd3;
+      border-radius: 10px; padding: 14px 18px; color: #9f1239;
+    }
+
+    .success-toast {
+      position: fixed; bottom: 24px; right: 24px; z-index: 9999;
+      background: #f0fdf4; border: 1px solid #86efac;
+      border-radius: 10px; padding: 12px 18px;
+      color: #166534; font-weight: 600; font-size: .85rem;
+      box-shadow: 0 4px 12px rgba(0,0,0,.12);
+      display: none;
+    }
+
+    .reasoning-text { font-size: .8rem; color: #64748b; font-style: italic; }
+
+    @media (max-width: 991px) { .col-input { margin-bottom: 16px; } }
+  </style>
+</head>
+<body>
+
+<nav class="navbar navbar-dark px-4 py-2">
+  <span class="navbar-brand">
+    <i class="bi bi-diagram-3-fill me-2"></i>APM Copilot
+  </span>
+  <span class="navbar-sub text-white">Application Portfolio Management &nbsp;|&nbsp; OpenAI Agents SDK + Neo4j KG</span>
+</nav>
+
+<div class="container-fluid py-4 px-4">
+  <div class="row g-4 align-items-start">
+
+    <!-- ── Left: Input Panel ───────────────────────────────────────────── -->
+    <div class="col-lg-4 col-input">
+      <div class="card">
+        <div class="card-header"><i class="bi bi-chat-left-text me-1"></i> Your Request</div>
+        <div class="card-body p-3">
+          <textarea id="queryInput" class="form-control mb-2"
+            placeholder="e.g. Map Claims Portal to capabilities for Insurance in Australia"></textarea>
+          <div class="d-flex gap-2">
+            <button id="submitBtn" class="btn btn-analyse btn-primary flex-grow-1" onclick="submitQuery()">
+              <i class="bi bi-lightning-charge-fill me-1"></i> Analyse
+            </button>
+            <button class="btn btn-outline-secondary" onclick="clearAll()" title="Clear">
+              <i class="bi bi-x-lg"></i>
+            </button>
+          </div>
+
+          <!-- Quick Examples -->
+          <div class="mt-3">
+            <div class="text-muted mb-1" style="font-size:.75rem;font-weight:600;text-transform:uppercase;letter-spacing:.5px;">
+              Quick Examples
+            </div>
+            <div class="d-flex flex-column gap-1">
+              <button class="btn btn-sm btn-outline-secondary text-start" style="font-size:.75rem;"
+                onclick="setExample('cap')">
+                <i class="bi bi-map me-1"></i> Capability map — Insurance / Australia
+              </button>
+              <button class="btn btn-sm btn-outline-secondary text-start" style="font-size:.75rem;"
+                onclick="setExample('apm')">
+                <i class="bi bi-grid-3x3-gap me-1"></i> APM mapping — Banking / US
+              </button>
+              <button class="btn btn-sm btn-outline-secondary text-start" style="font-size:.75rem;"
+                onclick="setExample('assess')">
+                <i class="bi bi-clipboard-data me-1"></i> Assessment — Healthcare / Europe
+              </button>
+            </div>
+          </div>
+
+          <!-- ── KG Panel ──────────────────────────────────────────────── -->
+          <div class="kg-panel">
+            <div class="d-flex align-items-center gap-2 mb-2">
+              <i class="bi bi-diagram-2-fill" style="color:var(--kg);font-size:1rem;"></i>
+              <span style="font-size:.8rem;font-weight:700;color:var(--kg);">Knowledge Graph</span>
+              <span class="kg-badge ms-auto"><i class="bi bi-circle-fill me-1" style="font-size:.45rem;"></i>Neo4j</span>
+            </div>
+            <label class="mb-1">Load capabilities from KG</label>
+            <div class="d-flex gap-2 align-items-center">
+              <input id="kgIndustry" type="text" class="form-control form-control-sm"
+                placeholder="Industry (e.g. Insurance)" style="font-size:.8rem;" />
+              <button class="btn btn-kg btn-sm px-3" onclick="loadFromKG()">
+                <i class="bi bi-cloud-download me-1"></i>Load
+              </button>
+            </div>
+            <div id="kgStatus" class="mt-1" style="font-size:.74rem;color:var(--kg);min-height:16px;"></div>
+          </div>
+
+        </div>
+      </div>
+    </div>
+
+    <!-- ── Right: Results Panel ───────────────────────────────────────── -->
+    <div class="col-lg-8">
+
+      <div id="loadingDiv" class="d-none">
+        <div class="spinner-overlay">
+          <div class="spinner-border text-primary" role="status" style="width:1.6rem;height:1.6rem;"></div>
+          <span id="loadingMsg">Running workflow…</span>
+        </div>
+      </div>
+
+      <div id="errorDiv" class="d-none error-box">
+        <i class="bi bi-exclamation-triangle-fill me-2"></i>
+        <span id="errorMsg"></span>
+      </div>
+
+      <div id="step2Div" class="d-none">
+        <div class="step2-banner mb-3">
+          <div class="fw-bold mb-1"><i class="bi bi-info-circle me-1"></i> Additional input needed</div>
+          <p id="step2Prompt" class="mb-2" style="font-size:.85rem;white-space:pre-wrap;"></p>
+          <textarea id="step2Input" class="form-control mb-2" rows="8"
+            placeholder="Paste your Applications CSV data here…" style="font-size:.83rem;"></textarea>
+          <button class="btn btn-analyse btn-primary btn-sm" onclick="submitStep2()">
+            <i class="bi bi-arrow-right-circle me-1"></i> Continue
+          </button>
+        </div>
+      </div>
+
+      <div id="resultsDiv" class="d-none">
+        <div class="card">
+          <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="bi bi-check2-circle me-1"></i> Results</span>
+            <span id="routeBadge" class="route-badge"></span>
+          </div>
+          <div class="card-body p-3">
+
+            <div class="step-flow mb-3" id="stepFlow"></div>
+            <div class="entity-grid" id="entityGrid"></div>
+
+            <div id="reasoningRow" class="mt-2 d-none">
+              <span class="reasoning-text"><i class="bi bi-chat-quote me-1"></i><span id="reasoningText"></span></span>
+            </div>
+
+            <hr class="my-3" />
+
+            <!-- Capability output -->
+            <div id="capabilitySection" class="result-section d-none">
+              <div class="d-flex justify-content-between align-items-center mb-2">
+                <h6 class="mb-0"><i class="bi bi-diagram-3 me-1"></i> Capability Map</h6>
+                <div class="d-flex gap-2">
+                  <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyRaw('capability')">
+                    <i class="bi bi-clipboard me-1"></i>Copy CSV
+                  </button>
+                  <button class="btn btn-sm btn-kg-outline" onclick="saveToKG()" id="saveKGBtn">
+                    <i class="bi bi-cloud-upload me-1"></i>Save to KG
+                  </button>
+                </div>
+              </div>
+              <div id="capabilityTable" class="table-wrap"></div>
+              <textarea id="capabilityRaw" class="d-none"></textarea>
+            </div>
+
+            <!-- APM output -->
+            <div id="apmSection" class="result-section d-none">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6><i class="bi bi-grid-3x3-gap me-1"></i> APM Result</h6>
+                <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyRaw('apm')">
+                  <i class="bi bi-clipboard me-1"></i>Copy CSV
+                </button>
+              </div>
+              <div id="apmTable" class="table-wrap"></div>
+              <textarea id="apmRaw" class="d-none"></textarea>
+            </div>
+
+            <!-- Assessment output -->
+            <div id="assessmentSection" class="result-section d-none">
+              <div class="d-flex justify-content-between align-items-center mb-1">
+                <h6><i class="bi bi-clipboard-data me-1"></i> Assessment Result</h6>
+                <button class="btn btn-sm btn-outline-secondary copy-btn" onclick="copyRaw('assessment')">
+                  <i class="bi bi-clipboard me-1"></i>Copy CSV
+                </button>
+              </div>
+              <div id="assessmentTable" class="table-wrap"></div>
+              <textarea id="assessmentRaw" class="d-none"></textarea>
+            </div>
+
+          </div>
+        </div>
+      </div>
+
+      <div id="emptyState" class="text-center py-5 text-muted">
+        <i class="bi bi-diagram-3" style="font-size:3rem;opacity:.3;"></i>
+        <div class="mt-2" style="font-size:.9rem;">Enter a request on the left to get started</div>
+      </div>
+
+    </div>
+  </div>
+</div>
+
+<!-- Toast -->
+<div id="successToast" class="success-toast">
+  <i class="bi bi-check-circle-fill me-2"></i><span id="toastMsg"></span>
+</div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+<script>
+// ── State ──────────────────────────────────────────────────────────────────
+let cachedEntityResult        = null;
+let cachedOrchestrationResult = null;
+
+// ── Examples ───────────────────────────────────────────────────────────────
+const EXAMPLES = {
+  cap: "Generate a capability map for Insurance in Australia with 5 level 1 capabilities",
+  apm: `Map applications to capabilities for Banking in the United States
+
+Applications:
+app_id,Application Label,description,domain,lifecycle,owner,Business criticality,Functional fit,Technical fit,cost,Application Type
+A1,Core Banking System,Manages accounts and transactions,Finance,Active,Retail Bank,High,High,Medium,500000,Core
+A2,CRM Platform,Customer relationship management,Customer,Active,Marketing,Medium,Medium,High,120000,Support
+A3,Fraud Detection,Real-time fraud monitoring,Risk,Active,Risk Mgmt,High,High,High,200000,Core
+A4,Mobile Banking App,Customer-facing mobile channel,Digital,Active,Digital,High,Medium,Medium,180000,Channel`,
+  assess: `Assess portfolio redundancy for Healthcare in Europe
+
+Applications:
+app_id,Application Label,description,domain,lifecycle,owner,Business criticality,Functional fit,Technical fit,cost,Application Type
+A1,Patient Management,Core patient records,Clinical,Active,Hospital IT,High,High,Medium,300000,Core
+A2,EMR System,Electronic medical records,Clinical,Active,Hospital IT,High,Medium,Low,250000,Core
+A3,Billing System,Patient billing and invoicing,Finance,Active,Finance,Medium,High,High,150000,Support
+A4,Lab Information System,Lab results management,Clinical,Active,Pathology,High,High,High,180000,Core`,
+};
+
+function setExample(key) { document.getElementById("queryInput").value = EXAMPLES[key]; }
+
+// ── UI helpers ─────────────────────────────────────────────────────────────
+function show(id) { document.getElementById(id).classList.remove("d-none"); }
+function hide(id) { document.getElementById(id).classList.add("d-none"); }
+function setText(id, t) { document.getElementById(id).textContent = t; }
+
+function showToast(msg) {
+  const t = document.getElementById("successToast");
+  document.getElementById("toastMsg").textContent = msg;
+  t.style.display = "flex";
+  setTimeout(() => { t.style.display = "none"; }, 3000);
+}
+
+function clearAll() {
+  document.getElementById("queryInput").value = "";
+  document.getElementById("step2Input").value = "";
+  document.getElementById("kgStatus").textContent = "";
+  ["loadingDiv","errorDiv","step2Div","resultsDiv"].forEach(hide);
+  show("emptyState");
+  cachedEntityResult = null;
+  cachedOrchestrationResult = null;
+}
+
+function setLoading(msg) {
+  hide("errorDiv"); hide("step2Div"); hide("resultsDiv"); hide("emptyState");
+  setText("loadingMsg", msg || "Running workflow…");
+  show("loadingDiv");
+}
+
+function showError(msg) {
+  hide("loadingDiv");
+  setText("errorMsg", msg);
+  show("errorDiv");
+}
+
+// ── CSV → HTML table ───────────────────────────────────────────────────────
+function csvToTable(csv) {
+  const lines = csv.trim().split("\n").filter(l => l.trim());
+  if (lines.length < 2) return `<pre style="font-size:.8rem;padding:8px;">${csv}</pre>`;
+  const parseRow = line => {
+    const cells = []; let cur = ""; let inQ = false;
+    for (const ch of line) {
+      if (ch === '"')           { inQ = !inQ; }
+      else if (ch === ',' && !inQ) { cells.push(cur.trim()); cur = ""; }
+      else                      { cur += ch; }
+    }
+    cells.push(cur.trim());
+    return cells;
+  };
+  const headers = parseRow(lines[0]);
+  let html = "<table class='table table-sm table-hover mb-0'><thead><tr>";
+  headers.forEach(h => { html += `<th>${h}</th>`; });
+  html += "</tr></thead><tbody>";
+  for (let i = 1; i < lines.length; i++) {
+    const cells = parseRow(lines[i]);
+    html += "<tr>";
+    cells.forEach(c => { html += `<td>${c}</td>`; });
+    html += "</tr>";
+  }
+  html += "</tbody></table>";
+  return html;
+}
+
+// ── Route helpers ──────────────────────────────────────────────────────────
+function routeClass(r) {
+  return r === "CAPABILITY_ONLY" ? "route-CAP" : r === "APM_ACTIVITY" ? "route-APM" : "route-ASMT";
+}
+function routeLabel(r) {
+  return r === "CAPABILITY_ONLY" ? "Capability Map" : r === "APM_ACTIVITY" ? "APM Activity" : "Assessment";
+}
+
+function buildSteps(entity, route) {
+  const steps = [
+    { label: "Entity Extraction", icon: "bi-search" },
+    { label: "Routing: " + routeLabel(route), icon: "bi-diagram-2" },
+    { label: "Agent Complete", icon: "bi-check2" },
+  ];
+  return steps.map(s =>
+    `<span class="step-pill step-done"><i class="bi ${s.icon}"></i>${s.label}</span>`
+  ).join("");
+}
+
+function buildEntityGrid(e) {
+  return [["Industry",e.industry],["Region",e.region],["Artefact",e.artefact],
+          ["Activity",e.activity],["Levels",e.levels]]
+    .filter(([,v]) => v)
+    .map(([k,v]) => `<span class="entity-badge"><strong>${k}</strong>&nbsp;${v}</span>`)
+    .join("");
+}
+
+function copyRaw(section) {
+  const el = document.getElementById(section + "Raw");
+  navigator.clipboard.writeText(el.value).then(() => {
+    const btn = event.target.closest("button");
+    const orig = btn.innerHTML;
+    btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Copied!';
+    setTimeout(() => { btn.innerHTML = orig; }, 1500);
+  });
+}
+
+// ── Render result ──────────────────────────────────────────────────────────
+function renderResult(data) {
+  hide("loadingDiv");
+
+  const rb = document.getElementById("routeBadge");
+  rb.textContent = routeLabel(data.route);
+  rb.className   = "route-badge " + routeClass(data.route);
+
+  document.getElementById("stepFlow").innerHTML  = buildSteps(data.entity_result, data.route);
+  document.getElementById("entityGrid").innerHTML = buildEntityGrid(data.entity_result);
+
+  const reasoning = data.orchestration_result?.reasoning;
+  if (reasoning) { setText("reasoningText", reasoning); show("reasoningRow"); }
+  else           { hide("reasoningRow"); }
+
+  // Capability
+  if (data.capability_result) {
+    document.getElementById("capabilityRaw").value = data.capability_result;
+    document.getElementById("capabilityTable").innerHTML = csvToTable(data.capability_result);
+    show("capabilitySection");
+  } else { hide("capabilitySection"); }
+
+  // APM
+  if (data.apm_result) {
+    document.getElementById("apmRaw").value = data.apm_result;
+    document.getElementById("apmTable").innerHTML = csvToTable(data.apm_result);
+    show("apmSection");
+  } else { hide("apmSection"); }
+
+  // Assessment
+  if (data.assessment_result) {
+    document.getElementById("assessmentRaw").value = data.assessment_result;
+    document.getElementById("assessmentTable").innerHTML = csvToTable(data.assessment_result);
+    show("assessmentSection");
+  } else { hide("assessmentSection"); }
+
+  show("resultsDiv");
+}
+
+// ── KG: Load capabilities ──────────────────────────────────────────────────
+async function loadFromKG() {
+  const industry = document.getElementById("kgIndustry").value.trim();
+  if (!industry) {
+    document.getElementById("kgStatus").textContent = "Enter an industry first.";
+    return;
+  }
+  document.getElementById("kgStatus").textContent = "Fetching from KG…";
+  try {
+    const res  = await fetch(`/api/kg/capabilities?industry=${encodeURIComponent(industry)}`);
+    const data = await res.json();
+    if (data.error) { document.getElementById("kgStatus").textContent = "Error: " + data.error; return; }
+    if (!data.found || !data.csv) {
+      document.getElementById("kgStatus").textContent = `No capabilities found for "${industry}" in KG.`;
+      return;
+    }
+    // Inject into the query textarea under a Capabilities: header
+    const current = document.getElementById("queryInput").value;
+    const capBlock = `\n\nCapabilities:\n${data.csv.trim()}`;
+    // Replace existing Capabilities block if present, else append
+    const replaced = current.replace(/\n\nCapabilities:[\s\S]*$/, "");
+    document.getElementById("queryInput").value = replaced + capBlock;
+    document.getElementById("kgStatus").textContent = `✓ Capabilities loaded for ${industry}`;
+  } catch (err) {
+    document.getElementById("kgStatus").textContent = "Network error: " + err.message;
+  }
+}
+
+// ── KG: Save capabilities ──────────────────────────────────────────────────
+async function saveToKG() {
+  const csv      = document.getElementById("capabilityRaw").value.trim();
+  const industry = cachedEntityResult?.industry || document.getElementById("kgIndustry").value.trim();
+  if (!industry) { showToast("No industry detected — enter one in the KG panel."); return; }
+  if (!csv)      { showToast("No capability data to save."); return; }
+
+  const btn  = document.getElementById("saveKGBtn");
+  const orig = btn.innerHTML;
+  btn.disabled  = true;
+  btn.innerHTML = '<i class="bi bi-hourglass-split me-1"></i>Saving…';
+
+  try {
+    const res  = await fetch("/api/kg/capabilities", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ csv, industry }),
+    });
+    const data = await res.json();
+    if (data.error) {
+      showToast("KG error: " + data.error);
+    } else {
+      showToast(`✓ Saved ${data.saved} capabilities (${data.relationships} relationships) to KG`);
+      btn.innerHTML = '<i class="bi bi-check2 me-1"></i>Saved!';
+      setTimeout(() => { btn.innerHTML = orig; btn.disabled = false; }, 2500);
+      return;
+    }
+  } catch (err) {
+    showToast("Network error: " + err.message);
+  }
+  btn.innerHTML = orig;
+  btn.disabled  = false;
+}
+
+// ── Submit query ───────────────────────────────────────────────────────────
+async function submitQuery() {
+  const input = document.getElementById("queryInput").value.trim();
+  if (!input) { showError("Please enter a request."); return; }
+
+  setLoading("Running workflow…");
+  cachedEntityResult        = null;
+  cachedOrchestrationResult = null;
+
+  try {
+    const res  = await fetch("/api/run", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({ input }),
+    });
+    const data = await res.json();
+    if (data.error) { showError(data.error); return; }
+
+    if (data.needs_user_input) {
+      cachedEntityResult        = data.entity_result;
+      cachedOrchestrationResult = data.orchestration_result;
+      hide("loadingDiv");
+      setText("step2Prompt", data.prompt);
+      show("step2Div");
+      return;
+    }
+    cachedEntityResult        = data.entity_result;
+    cachedOrchestrationResult = data.orchestration_result;
+    renderResult(data);
+  } catch (err) {
+    showError("Network error: " + err.message);
+  }
+}
+
+// ── Submit step 2 ──────────────────────────────────────────────────────────
+async function submitStep2() {
+  const extra = document.getElementById("step2Input").value.trim();
+  if (!extra) { alert("Please provide the required data."); return; }
+
+  hide("step2Div");
+  setLoading("Routing to specialist agent…");
+
+  try {
+    const res  = await fetch("/api/run", {
+      method:  "POST",
+      headers: { "Content-Type": "application/json" },
+      body:    JSON.stringify({
+        input:                extra,
+        entity_result:        cachedEntityResult,
+        orchestration_result: cachedOrchestrationResult,
+      }),
+    });
+    const data = await res.json();
+    if (data.error) { showError(data.error); return; }
+    cachedEntityResult        = data.entity_result;
+    cachedOrchestrationResult = data.orchestration_result;
+    renderResult(data);
+  } catch (err) {
+    showError("Network error: " + err.message);
+  }
+}
+
+document.getElementById("queryInput").addEventListener("keydown", e => {
+  if (e.ctrlKey && e.key === "Enter") submitQuery();
+});
+</script>
+</body>
+</html>
