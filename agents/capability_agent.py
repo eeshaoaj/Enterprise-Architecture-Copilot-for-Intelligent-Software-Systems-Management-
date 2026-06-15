@@ -10,20 +10,19 @@ class CapabilityAgent(BaseAgent):
 
 ENTERPRISE GLOSSARY: Business Capability
 
-Business Capability-is-a business's capacity for achieving outcomes
-Business Capability-is expressed as-a noun-verb format 
-Noun Part- is-a unique business object of interest
-Stratification-is-classifying and grouping business capabilities
-Purpose of Stratification-is-breaking down capability maps for understanding
-Stratification Category-provides-different perspectives for stakeholders
-Levelling-is-decomposing top-level capabilities for detail
-Capability Level-is broken down into-granular levels 
-Capability Levels-are arranged-hierarchically
-Capability Levels-have-Parent Child relationships between each level 
-Each Parent Capability -has- more than one child
-Each Parent Capability -has children- at all levels
-Capabilities - vary - from one Industry to another
-Capabilities - vary - based on the Region and the applicable law
+A business capability represents an organization's capacity to achieve specific outcomes.
+It is expressed in noun-verb format.
+The noun identifies a distinct business object of interest.
+Stratification is the classification and grouping of business capabilities.
+It breaks down capability maps to aid understanding.
+Different stratification categories offer different perspectives for different stakeholders.
+Levelling decomposes top-level capabilities into progressively granular detail.
+Capability levels are arranged hierarchically.
+Each level has parent-child relationships with the level above and below it.
+Every parent capability has more than one child.
+Children exist at all levels of the hierarchy.
+Capabilities differ across industries.
+Capabilities also vary based on region and applicable regulations.
 
 
 INSTRUCTIONS:
