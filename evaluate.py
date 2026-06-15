@@ -1,6 +1,6 @@
 """
 APMBench — Evaluation Script
-==============================
+
 Evaluates pre-generated agent outputs against expert ground truth.
 
 Metrics:
@@ -45,7 +45,7 @@ DATA_DIR = ROOT / "data"
 sys.path.insert(0, str(ROOT))
 os.chdir(ROOT)
 
-# ── SBERT (falls back to TF-IDF if not installed) ─────────────────────────────
+#  SBERT (falls back to TF-IDF if not installed)
 try:
     from sentence_transformers import SentenceTransformer, util as st_util
     _sbert = SentenceTransformer("all-MiniLM-L6-v2")
@@ -60,7 +60,7 @@ except ImportError:
 
 SBERT_THRESHOLD = 0.6
 
-# ── Datasets ──────────────────────────────────────────────────────────────────
+# Datasets
 DATASETS = {
     "ins":  {"name": "Insurance — Synthetic (59 apps)",
              "file": DATA_DIR / "ground_truth_insurance_APQC.csv"},
@@ -78,7 +78,7 @@ LABEL_MAP = {
     "replace":"Migrate",
 }
 
-# ── Helpers ───────────────────────────────────────────────────────────────────
+# Helpers 
 def semantic_sim(pred, ref):
     if not pred or not ref: return 0.0
     if SBERT_AVAILABLE:
@@ -133,7 +133,7 @@ def save_csv(rows, path):
         w.writeheader(); w.writerows(rows)
     print(f"  -> {path}")
 
-# ── System 1 ──────────────────────────────────────────────────────────────────
+# System 1 
 def score_s1(gt_rows, map_rows, run_label=""):
     gt_by_name = {norm_name(r["application_name"]): r for r in gt_rows}
     pred = {}
