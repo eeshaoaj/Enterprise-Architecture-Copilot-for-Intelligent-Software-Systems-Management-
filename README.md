@@ -32,10 +32,10 @@ If a specialist needs application data not supplied in the original query, the s
 
 ## Tech Stack
 
-- **Azure OpenAI Responses API** — `client.responses.create` for all LLM inference
-- **Pydantic v2** — structured JSON output via `output_type` (`EntityResult`, `RouteResult`)
-- **Flask** — web UI server
-- **sentence-transformers** — SBERT cosine similarity evaluation (all-MiniLM-L6-v2)
+- **Azure OpenAI Responses API**  `client.responses.create` for all LLM inference
+- **Pydantic v2**  structured JSON output via `output_type` (`EntityResult`, `RouteResult`)
+- **Flask**  web UI server
+- **sentence-transformers**  SBERT cosine similarity evaluation (all-MiniLM-L6-v2)
 
 ---
 
@@ -140,7 +140,7 @@ APMv3/
 
 ## Evaluation — APMBench
 
-Scores pre-generated agent outputs against two expert-validated datasets across insurance and banking industries. Matching is by **application name** — no app IDs required.
+Scores pre-generated agent outputs against two expert-validated datasets across insurance and banking industries. Matching is by **application name**  no app IDs required.
 
 ### Datasets
 
