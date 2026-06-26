@@ -1,5 +1,0 @@
-Assess the provided application portfolio and flag the redundancies and capability gaps, also recommend the action.
-
-Applications:
-[PASTE YOUR QUERY 1 MAPPING OUTPUT HERE — the full CSV with columns:
- Capability Name, Application ID, Application Name]
