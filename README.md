@@ -140,14 +140,14 @@ APMv3/
 
 ## Evaluation — APMBench
 
-Scores pre-generated agent outputs against two expert-validated datasets across insurance and banking industries. Matching is by **application name**  no app IDs required.
+Scores pre-generated agent outputs against two expert-validated datasets across the insurance and banking industries. Matching is by **application name**,  no app IDs required.
 
 ### Datasets
 
 | Key | Apps | Description |
 |-----|------|-------------|
 | `ins` | 59 | Synthetic insurance portfolio — expert-curated capability map and TIME labels |
-| `bank` | 40 | Banking portfolio — ground truth aligned to BIAN Service Landscape V9.1 |
+| `bank` | 40 | Banking portfolio — ground truth aligned to BIAN Service Landscape |
 
 ### Workflow
 
@@ -211,7 +211,7 @@ python evaluate.py --dataset bank \
 
 | Error | Cause | Fix |
 |-------|-------|-----|
-| `400 Missing text.format.name` | Responses API requires `name` at the format level | Fixed in `base_agent.py` |
+| `400 Missing text. format.name` | Responses API requires `name` at the format level | Fixed in `base_agent.py` |
 | `400 additionalProperties required` | OpenAI strict mode requires `additionalProperties: false` + all properties in `required` | Fixed via `_strict_schema()` in `base_agent.py` |
 | Assessment agent returns header only | Prompt referenced `Low/Medium/High` but data uses `Perfect/Appropriate/Insufficient` | Fixed scoring scales in `assessment_agent.py` |
 | Stale `.pyc` after edits | Python loads cached bytecode | Run `Get-ChildItem -Recurse -Filter __pycache__ \| Remove-Item -Recurse -Force` before restarting |
